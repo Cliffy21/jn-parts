@@ -61,28 +61,16 @@ export default function Contact() {
       return;
     }
 
-    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-    if (!accessKey || accessKey === "replace_with_your_web3forms_access_key") {
-      setError("Contact form is not configured. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY, then restart the app.");
-      return;
-    }
-
     try {
       setSubmitting(true);
 
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `New Quote Request from ${data.name}`,
-          from_name: "JN Parts Website",
-          to_email: "jncarparts1@gmail.com",
-          ...data,
-        }),
+        body: JSON.stringify(data),
       });
 
       const result = await response.json();
@@ -92,7 +80,7 @@ export default function Contact() {
         form.reset();
         window.setTimeout(() => setShowSuccess(false), 5000);
       } else {
-        throw new Error(result.message || "Failed to send message");
+        setError(result.message || "Failed to send message. Please try again.");
       }
     } catch {
       setError("Failed to send message. Please try again.");

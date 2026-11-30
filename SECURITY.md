@@ -4,7 +4,8 @@
 
 | Variable | Purpose |
 |----------|---------|
-| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Contact form submissions |
+| `WEB3FORMS_ACCESS_KEY` | Contact form submissions (server-only; preferred) |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | Legacy browser fallback; can remain unset |
 | `CLOUDINARY_*` | Image hosting (if uploads used) |
 | `UPLOAD_API_SECRET` | **Required** to allow `POST /api/upload` |
 
