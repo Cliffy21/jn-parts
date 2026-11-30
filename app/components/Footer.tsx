@@ -65,13 +65,13 @@ export default function Footer() {
 					className="grid grid-cols-1 gap-12 opacity-0 md:grid-cols-12 md:gap-8"
 				>
 					<div className="md:col-span-4">
-						<div className="mb-5 flex h-16 items-center">
+						<div className="mb-5 flex h-20 items-center">
 							<Image
 								src="/1.png"
 								alt="JN Parts & Accessories"
-								width={240}
-								height={80}
-								className="h-14 w-auto object-contain brightness-110 contrast-125"
+								width={320}
+								height={107}
+								className="h-20 w-auto object-contain brightness-110 contrast-125"
 							/>
 						</div>
 						<p className="max-w-xs text-sm leading-relaxed text-[#A5A8AE]">
