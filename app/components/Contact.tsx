@@ -62,8 +62,8 @@ export default function Contact() {
     }
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-    if (!accessKey) {
-      setError("Contact form is not configured. Please call or email us directly.");
+    if (!accessKey || accessKey === "replace_with_your_web3forms_access_key") {
+      setError("Contact form is not configured. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY, then restart the app.");
       return;
     }
 

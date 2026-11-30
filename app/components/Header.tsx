@@ -57,7 +57,10 @@ export default function Header() {
 
   function scrollToSection(id: string) {
     const el = document.getElementById(id);
-    if (!el) return;
+    if (!el) {
+      window.location.assign(id === "home" ? "/" : `/#${id}`);
+      return;
+    }
     const y = el.getBoundingClientRect().top + window.scrollY - 90;
     window.scrollTo({ top: y, behavior: "smooth" });
     setMenuOpen(false);

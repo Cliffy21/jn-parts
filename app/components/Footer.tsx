@@ -10,7 +10,7 @@ const navigation = [
 	{ name: "About", href: "#about" },
 	{ name: "Services", href: "#services" },
 	{ name: "Products", href: "#products" },
-	{ name: "Contact", href: "#contact" },
+	{ name: "Contact", href: "/contact" },
 ];
 
 const socialLinks = [
@@ -65,14 +65,20 @@ export default function Footer() {
 					className="grid grid-cols-1 gap-12 opacity-0 md:grid-cols-12 md:gap-8"
 				>
 					<div className="md:col-span-4">
-						<div className="mb-5 flex h-20 items-center">
-							<Image
-								src="/1.png"
-								alt="JN Parts & Accessories"
-								width={320}
-								height={107}
-								className="h-20 w-auto object-contain brightness-110 contrast-125"
-							/>
+						<div className="mb-5">
+							<h3 className="animate-fadeInUp text-2xl font-black leading-tight tracking-tight sm:text-3xl lg:hidden">
+								<span className="animate-gradient">JN PARTS &amp; ACCESSORIES</span>
+							</h3>
+
+							<div className="hidden h-20 items-center lg:flex">
+								<Image
+									src="/1.png"
+									alt="JN Parts & Accessories"
+									width={320}
+									height={107}
+									className="h-20 w-auto object-contain brightness-110 contrast-125"
+								/>
+							</div>
 						</div>
 						<p className="max-w-xs text-sm leading-relaxed text-[#A5A8AE]">
 							Your trusted partner for premium vehicle parts, protection, styling,
@@ -105,7 +111,9 @@ export default function Footer() {
 						</h4>
 						<div className="space-y-3 text-sm">
 							<a
-								href="tel:+254741509156"
+								href="https://wa.me/254741509156"
+								target="_blank"
+								rel="noopener noreferrer"
 								className="flex items-center gap-3 text-[#A5A8AE] transition-colors duration-200 hover:text-[#F7F8FD]"
 							>
 								<Phone className="h-4 w-4 text-[#FF1616]" />
@@ -118,10 +126,15 @@ export default function Footer() {
 								<Mail className="h-4 w-4 text-[#FF1616]" />
 								jncarparts1@gmail.com
 							</a>
-							<p className="flex items-center gap-3 text-[#A5A8AE]">
-								<MapPin className="h-4 w-4 text-[#FF1616]" />
-								Kirinyaga Rd, Yellow house, Shop 3001
-							</p>
+							<a
+								href="https://www.google.com/maps/search/?api=1&query=-1.281939,36.830821"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="flex items-center gap-3 text-[#A5A8AE] transition-colors duration-200 hover:text-[#F7F8FD]"
+							>
+								<MapPin className="h-4 w-4 shrink-0 text-[#FF1616]" />
+								<span>Kirinyaga Rd, Yellow house, Shop 3001</span>
+							</a>
 						</div>
 					</div>
 
