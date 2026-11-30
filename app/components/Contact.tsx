@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { useState } from "react";
 import {
@@ -11,7 +11,6 @@ import {
   ArrowRight,
   PhoneCall,
 } from "lucide-react";
-import { Map, MapControls } from "@/components/ui/map";
 
 export default function Contact() {
   const [showSuccess, setShowSuccess] = useState(false);
@@ -180,15 +179,16 @@ export default function Contact() {
           <div className="space-y-5 lg:col-span-5">
             {/* Map */}
             <div className="group relative h-[290px] overflow-hidden rounded-xl border border-[#34373D] bg-[#15171B] sm:h-[340px]">
-              <Map
-                center={[
-                  businessInfo.coordinates.lng,
-                  businessInfo.coordinates.lat,
-                ]}
-                zoom={14}
-              >
-                <MapControls />
-              </Map>
+              <iframe
+                title="JN Parts & Accessories location"
+                src={`https://www.google.com/maps?q=${businessInfo.coordinates.lat},${businessInfo.coordinates.lng}&z=15&output=embed`}
+                width="100%"
+                height="100%"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="absolute inset-0 h-full w-full border-0 grayscale-[15%]"
+                allowFullScreen
+              />
 
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090B]/65 via-transparent to-transparent" />
 
@@ -198,7 +198,7 @@ export default function Contact() {
                     Find us
                   </p>
                   <p className="mt-1 text-sm font-semibold text-white">
-                    Kirinyaga Road, Nairobi
+                    Kirinyaga Road, Yellow house,Shop 3001
                   </p>
                 </div>
 

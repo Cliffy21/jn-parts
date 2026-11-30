@@ -8,6 +8,7 @@ function buildContentSecurityPolicy() {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://res.cloudinary.com https://images.unsplash.com",
     "font-src 'self' https://fonts.gstatic.com",
+    "frame-src 'self' https://www.google.com https://maps.google.com",
     "connect-src 'self' https://api.web3forms.com https://vitals.vercel-insights.com https://*.cloudinary.com https://basemaps.cartocdn.com https://*.cartocdn.com https://tiles.basemaps.cartocdn.com",
     "frame-ancestors 'none'",
     "base-uri 'self'",
