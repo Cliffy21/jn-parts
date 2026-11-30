@@ -75,88 +75,98 @@ export default function Services() {
   }, []);
 
   return (
-    <section 
-      id="services" 
+    <section
+      id="services"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#050a10] py-24 sm:py-28 px-4"
+      className="relative overflow-hidden bg-[#08090B] px-4 py-24 sm:px-6 sm:py-28"
     >
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute left-1/4 top-12 h-72 w-72 rounded-full bg-red-500/15 blur-3xl" />
-        <div className="absolute bottom-8 right-12 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute left-[8%] top-12 h-72 w-72 rounded-full bg-[#FF1616]/[0.07] blur-[100px]" />
+        <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-white/[0.025] blur-[120px]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
       </div>
 
-      <div className="mx-auto max-w-7xl relative z-10">
+      <div className="relative z-10 mx-auto max-w-7xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="mb-12 text-center"
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-red-400/90">
-            Premium Service Suite
-          </p>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white">
-            Performance-driven{" "}
-            <span className="bg-gradient-to-r from-red-500 via-red-400 to-white bg-clip-text text-transparent">
-              Services
-            </span>
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-[#FF1616]" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#FF1616] sm:text-xs">
+              Premium Service Suite
+            </p>
+            <span className="h-px w-8 bg-[#FF1616]" />
+          </div>
+          <h2 className="text-4xl font-extrabold tracking-[-0.045em] text-[#F7F8FD] sm:text-5xl md:text-6xl">
+            Built for{" "}
+            <span className="text-[#FF1616]">performance</span>
           </h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
             animate={isVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="mx-auto mt-5 max-w-2xl text-base text-gray-300 sm:text-lg"
+            transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
+            className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-[#A5A8AE] sm:text-base"
           >
-            From premium wraps and protection to lighting and detailing, every service is built to elevate your vehicle and your driving experience.
+            Expert automotive solutions, carefully selected and professionally installed to enhance every drive.
           </motion.p>
         </motion.div>
-        
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, idx) => (
-            <motion.div
+            <motion.article
               key={service.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 34 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ 
-                duration: 0.45, 
-                delay: idx * 0.08,
-                ease: [0.25, 0.46, 0.45, 0.94]
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.07,
+                ease: [0.25, 0.46, 0.45, 0.94],
               }}
-              whileHover={{ y: -8 }}
-              className="group relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-b from-[#0f141b] to-[#090d12] shadow-[0_30px_80px_rgba(0,0,0,0.45)] transition-all duration-500 hover:border-red-500/40 hover:shadow-[0_24px_70px_rgba(239,68,68,0.18)]"
+              whileHover={{ y: -6 }}
+              className="group relative min-h-[390px] overflow-hidden rounded-xl border border-[#34373D] bg-[#15171B] transition-all duration-500 hover:border-[#FF1616]/55"
             >
               <div className="relative h-52 overflow-hidden">
                 <motion.div
-                  whileHover={{ scale: 1.08 }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  whileHover={{ scale: 1.06 }}
+                  transition={{ duration: 0.55, ease: "easeOut" }}
                   className="h-full w-full"
                 >
                   <Image
                     src={service.image}
                     alt={service.title}
                     fill
-                    className="object-cover"
+                    className="object-cover grayscale-[12%]"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050a10] via-[#050a10]/25 to-transparent" />
-                <div className="absolute left-4 top-4 rounded-full border border-white/15 bg-black/40 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur-sm">
-                  Service
+                <div className="absolute inset-0 bg-gradient-to-t from-[#15171B] via-transparent to-black/10" />
+                <div className="absolute left-4 top-4 flex items-center gap-2 border border-white/15 bg-[#08090B]/75 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#FF1616]" />
+                  0{idx + 1}
                 </div>
               </div>
-              
-              <div className="space-y-3 p-5 sm:p-6">
-                <motion.h3 
-                  className="text-xl font-bold text-white transition-colors duration-300 group-hover:text-red-400"
-                  whileHover={{ x: 3 }}
-                >
+
+              <div className="relative flex min-h-[190px] flex-col p-5 sm:p-6">
+                <h3 className="text-xl font-bold tracking-tight text-[#F7F8FD] transition-colors duration-300 group-hover:text-[#FF1616]">
                   {service.title}
-                </motion.h3>
-                <p className="text-sm leading-relaxed text-gray-300">
+                </h3>
+                <p className="mt-3 text-sm leading-6 text-[#A5A8AE]">
                   {service.desc}
                 </p>
-                <div className="flex items-center gap-2 text-sm font-medium text-red-400">
-                  <span>Learn more</span>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById("contact")
+                      ?.scrollIntoView({ behavior: "smooth" })
+                  }
+                  className="mt-auto flex items-center gap-2 pt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF1616]"
+                >
+                  Request this service
                   <svg
                     className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                     fill="none"
@@ -170,17 +180,15 @@ export default function Services() {
                       d="M9 5l7 7-7 7"
                     />
                   </svg>
-                </div>
+                </button>
               </div>
 
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-red-500/0 via-red-500/5 to-red-500/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-              />
-            </motion.div>
+              <div className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[#FF1616] transition-transform duration-500 group-hover:scale-x-100" />
+            </motion.article>
           ))}
         </div>
-        
-        <motion.div 
+
+        <motion.div
           className="mt-16 text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -192,9 +200,9 @@ export default function Services() {
                 .getElementById("contact")
                 ?.scrollIntoView({ behavior: "smooth" })
             }
-            whileHover={{ scale: 1.03, y: -2 }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className="relative overflow-hidden rounded-full bg-gradient-to-r from-red-600 via-red-500 to-red-400 px-8 py-3.5 text-base font-bold text-white shadow-[0_12px_30px_rgba(239,68,68,0.35)] transition-all duration-300 hover:shadow-[0_18px_35px_rgba(239,68,68,0.45)]"
+            className="group inline-flex items-center gap-3 border border-[#FF1616] bg-[#FF1616] px-7 py-4 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_16px_35px_rgba(255,22,22,0.18)] transition-all duration-300 hover:bg-[#D90F0F]"
           >
             <span className="relative z-10 flex items-center gap-2">
               Book Your Service
