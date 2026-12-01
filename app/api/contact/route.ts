@@ -30,14 +30,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const accessKey =
-      process.env.WEB3FORMS_ACCESS_KEY ||
-      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
 
-    if (
-      !accessKey ||
-      accessKey === "replace_with_your_web3forms_access_key"
-    ) {
+    if (!accessKey) {
       return NextResponse.json(
         {
           success: false,
