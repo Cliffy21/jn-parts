@@ -68,22 +68,51 @@ export async function POST(request: Request) {
       cache: "no-store",
     });
 
-    const result = await response.json();
+    const responseText = await response.text();
+    let result: { success?: boolean; message?: string } = {};
 
-    if (!response.ok || !result.success) {
+    try {
+      result = responseText ? JSON.parse(responseText) : {};
+    } catch {
+      console.error("Web3Forms returned a non-JSON response", {
+        status: response.status,
+        contentType: response.headers.get("content-type"),
+      });
+
       return NextResponse.json(
         {
           success: false,
-          message: result.message || "Failed to send message.",
+          message:
+            "The email service is temporarily unavailable or blocked this server request. Please try again or contact us directly.",
+        },
+        { status: 502 }
+      );
+    }
+
+    if (!response.ok || !result.success) {
+      console.error("Web3Forms submission rejected", {
+        status: response.status,
+        message: result.message,
+      });
+
+      return NextResponse.json(
+        {
+          success: false,
+          message: result.message || "The email service rejected the submission.",
         },
         { status: 502 }
       );
     }
 
     return NextResponse.json({ success: true });
-  } catch {
+  } catch (error) {
+    console.error("Contact API error", error);
+
     return NextResponse.json(
-      { success: false, message: "Failed to send message." },
+      {
+        success: false,
+        message: "The contact service could not process the submission.",
+      },
       { status: 500 }
     );
   }
